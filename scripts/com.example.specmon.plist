@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- launchd 예시(선택): 로그인하면 scripts/specmon.sh start 를 한 번 실행한다. 서버는 specmon.sh 가 nohup 으로 띄우므로
+     KeepAlive 는 쓰지 않는다(죽으면 `specmon.sh start`). 경로의 /Users/YOU/path/to 를 본인 것으로 바꾼 뒤:
+       cp scripts/com.example.specmon.plist ~/Library/LaunchAgents/
+       launchctl load ~/Library/LaunchAgents/com.example.specmon.plist      # 등록(다음 로그인부터 자동, 지금도 한 번 실행)
+       launchctl unload ~/Library/LaunchAgents/com.example.specmon.plist    # 해제(떠 있는 서버는 `specmon.sh stop` 으로 따로 끈다)
+     수집 중이던 사이트는 out/state.json 으로 이어진다. 비밀번호는 키체인에서 읽으므로 이 파일에 없다. -->
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
+  <key>Label</key><string>com.example.specmon</string>
+  <key>WorkingDirectory</key><string>/Users/YOU/path/to/home2.0-device-spec-monitor</string>
+  <key>ProgramArguments</key>
+  <array>
+    <string>/bin/sh</string>
+    <string>/Users/YOU/path/to/home2.0-device-spec-monitor/scripts/specmon.sh</string>
+    <string>start</string>
+  </array>
+  <key>RunAtLoad</key><true/>
+  <key>StandardOutPath</key><string>/tmp/specmon.launchd.log</string>
+  <key>StandardErrorPath</key><string>/tmp/specmon.launchd.log</string>
+</dict>
+</plist>

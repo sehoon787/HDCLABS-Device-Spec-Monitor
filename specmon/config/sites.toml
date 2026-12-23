@@ -1,0 +1,20 @@
+# Site definitions. No passwords here (the 원격 디버그 password is read from the macOS keychain at runtime).
+
+[sites.office]
+box = "box-a"
+orc_port = 8765
+imap_port = 11000
+debug_port = 15000
+enable_duration = 120         # MINUTES (device countdown). Re-enable only after expiry / when adb connect fails
+poll_interval_s = 5
+# Optional manual identity (wins over tap `register` and log correlation). Empty by default:
+# [sites.office.devices]
+# "192.0.2.1" = { device_id = "tablet_xxx", role = "speaker" }   # role: speaker | wallpad | other; device_id optional
+
+[sites.field]
+box = "box-b"    # reachable only on site
+orc_port = 8765
+imap_port = 11000
+debug_port = 15000
+enable_duration = 120
+poll_interval_s = 5
